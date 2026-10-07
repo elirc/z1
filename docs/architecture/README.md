@@ -17,9 +17,9 @@ Core stack constraints for this project:
 
 How to use these docs:
 
-- Read [00-project-goals.md](/c:/Users/Owner/Desktop/z1/docs/architecture/00-project-goals.md) first to understand the product and learning goals.
-- Read [01-major-decisions-log.md](/c:/Users/Owner/Desktop/z1/docs/architecture/01-major-decisions-log.md) to see which choices were made and when.
-- Read [02-architecture-options-considered.md](/c:/Users/Owner/Desktop/z1/docs/architecture/02-architecture-options-considered.md) to study alternatives, rejected ideas, and tradeoffs.
+- Read [00-project-goals.md](../../docs/architecture/00-project-goals.md) first to understand the product and learning goals.
+- Read [01-major-decisions-log.md](../../docs/architecture/01-major-decisions-log.md) to see which choices were made and when.
+- Read [02-architecture-options-considered.md](../../docs/architecture/02-architecture-options-considered.md) to study alternatives, rejected ideas, and tradeoffs.
 - Use the topic files to understand how the final codebase is shaped by each decision.
 
 Decision-making rule for this project:

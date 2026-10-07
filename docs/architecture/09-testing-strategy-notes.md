@@ -59,11 +59,11 @@ Initial test focus:
 
 Implemented files:
 
-- [`service-layer.test.ts`](/c:/Users/Owner/Desktop/z1/tests/service-layer.test.ts)
-- [`store.ts`](/c:/Users/Owner/Desktop/z1/src/lib/data/store.ts)
+- [`service-layer.test.ts`](../../tests/service-layer.test.ts)
+- [`store.ts`](../../src/lib/data/store.ts)
 
 Important finding from the test suite:
 
 - a failed write originally left the mock persistence write queue in a rejected state
 - that would have caused later mutations to fail for the wrong reason
-- the fix was made in [`store.ts`](/c:/Users/Owner/Desktop/z1/src/lib/data/store.ts), not in the tests, because queue recovery belongs at the persistence boundary
+- the fix was made in [`store.ts`](../../src/lib/data/store.ts), not in the tests, because queue recovery belongs at the persistence boundary

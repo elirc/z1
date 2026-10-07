@@ -1,5 +1,7 @@
 # File Reading Order
 
+No implementation exists in this repository yet (the `appointment-scheduling-platform/` folder holds documentation only), so items 4-9 below name modules that are planned, not files you can open.
+
 Suggested reading sequence once implementation begins:
 
 1. `docs/architecture/01-major-decisions-log.md`

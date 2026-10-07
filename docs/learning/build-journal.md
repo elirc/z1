@@ -68,11 +68,11 @@ What was built:
 
 Key files to inspect:
 
-- [`src/lib/services/request-service.ts`](/c:/Users/Owner/Desktop/z1/src/lib/services/request-service.ts)
-- [`src/lib/services/workflow-service.ts`](/c:/Users/Owner/Desktop/z1/src/lib/services/workflow-service.ts)
-- [`src/lib/auth/policy.ts`](/c:/Users/Owner/Desktop/z1/src/lib/auth/policy.ts)
-- [`src/app/(app)/requests/[id]/page.tsx`](/c:/Users/Owner/Desktop/z1/src/app/(app)/requests/[id]/page.tsx)
-- [`src/components/request-form.tsx`](/c:/Users/Owner/Desktop/z1/src/components/request-form.tsx)
+- [`src/lib/services/request-service.ts`](../../src/lib/services/request-service.ts)
+- [`src/lib/services/workflow-service.ts`](../../src/lib/services/workflow-service.ts)
+- [`src/lib/auth/policy.ts`](../../src/lib/auth/policy.ts)
+- [`src/app/(app)/requests/[id]/page.tsx`](../../src/app/(app)/requests/[id]/page.tsx)
+- [`src/components/request-form.tsx`](../../src/components/request-form.tsx)
 
 Why this matters:
 
@@ -101,7 +101,7 @@ Why this matters:
 
 Files added:
 
-- [`tests/service-layer.test.ts`](/c:/Users/Owner/Desktop/z1/tests/service-layer.test.ts)
+- [`tests/service-layer.test.ts`](../../tests/service-layer.test.ts)
 
 What expanded in the second testing pass:
 
@@ -115,4 +115,4 @@ Important bug the tests caught:
 
 - a rejected mutation poisoned the mock store write queue
 - later mutations could fail with the previous error instead of their own
-- the fix was applied in [`src/lib/data/store.ts`](/c:/Users/Owner/Desktop/z1/src/lib/data/store.ts)
+- the fix was applied in [`src/lib/data/store.ts`](../../src/lib/data/store.ts)

@@ -40,10 +40,10 @@ Why this is the best fit here:
 
 ## Implemented files
 
-- auth/session boundary: [`session.ts`](/c:/Users/Owner/Desktop/z1/src/lib/auth/session.ts)
-- authorization policies: [`policy.ts`](/c:/Users/Owner/Desktop/z1/src/lib/auth/policy.ts)
-- persistence layer: [`store.ts`](/c:/Users/Owner/Desktop/z1/src/lib/data/store.ts)
-- request orchestration: [`request-service.ts`](/c:/Users/Owner/Desktop/z1/src/lib/services/request-service.ts)
-- workflow runtime logic: [`workflow-service.ts`](/c:/Users/Owner/Desktop/z1/src/lib/services/workflow-service.ts)
-- admin services: [`admin-service.ts`](/c:/Users/Owner/Desktop/z1/src/lib/services/admin-service.ts)
-- reporting service: [`reporting-service.ts`](/c:/Users/Owner/Desktop/z1/src/lib/services/reporting-service.ts)
+- auth/session boundary: [`session.ts`](../../src/lib/auth/session.ts)
+- authorization policies: [`policy.ts`](../../src/lib/auth/policy.ts)
+- persistence layer: [`store.ts`](../../src/lib/data/store.ts)
+- request orchestration: [`request-service.ts`](../../src/lib/services/request-service.ts)
+- workflow runtime logic: [`workflow-service.ts`](../../src/lib/services/workflow-service.ts)
+- admin services: [`admin-service.ts`](../../src/lib/services/admin-service.ts)
+- reporting service: [`reporting-service.ts`](../../src/lib/services/reporting-service.ts)

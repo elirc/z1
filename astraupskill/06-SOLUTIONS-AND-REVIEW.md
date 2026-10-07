@@ -130,4 +130,35 @@ Record the exact failure messages. Being able to say "this line of code is what 
 
 ## Review checklist
 
-A strong review asks what is absent as well as what is present: there is no HTTP status mapping (the services throw plain `Error`s — see the exercise in `04-TESTING-AND-DEBUGGING.md`), no cookie authentication, no browser coverage, no cross-process locking, and no crash-safe commit. Keep those limits visible, reproduce every claim from the source and a command you ran, and state which additional test would close each gap.
+A strong review asks what is absent as well as what is present: there is no HTTP status mapping (the services throw plain `Error`s — see the exercise in `04-TESTING-AND-DEBUGGING.md`), no real authentication (the `rap_session` cookie holds a raw user id, `src/lib/auth/session.ts:12` and `:43`, set by a demo login that accepts any existing id, `src/app/api/auth/login/route.ts:9-15`), no browser coverage, no cross-process locking, and no crash-safe commit. Keep those limits visible, reproduce every claim from the source and a command you ran, and state which additional test would close each gap.
+
+## Senior-review findings outside the fixed paths
+
+Found by reading the code during the documentation refinement; none were executed.
+
+1. **Forgeable identity.** Setting the `rap_session` cookie to another user's id is enough to act as
+   them (`src/lib/auth/session.ts:10-20`). Fine for a labelled demo; a real deployment needs a
+   signed or server-side session.
+2. **Privileged self-approval.** `canTakeWorkflowAction` returns true for any ADMIN or SUPPORT user
+   on any IN_REVIEW request (`src/lib/auth/policy.ts:49-51`), including requests they submitted.
+   Separation of duties would exclude `request.requesterId === user.id`.
+3. **Swallowed reassignment errors.** `src/app/api/requests/[id]/reassign/route.ts:16-20` returns a
+   redirect from `finally`, discarding any thrown error — permission refusals and "Unauthorized"
+   look identical to success.
+4. **Resubmit erases decision history.** Resubmit removes every approval row for the request
+   (`src/lib/services/request-service.ts:413`), whereas submit removes only PENDING ones (`:363-365`).
+   Earlier APPROVED and CHANGES_REQUESTED decisions survive only in audit events.
+5. **Upload before authorization.** The attachments route writes the file to `uploads/<id>/` before
+   `attachFileMetadata` checks `canViewRequest` (`src/app/api/requests/[id]/attachments/route.ts:26-35`,
+   `request-service.ts:568-570`), so an unauthorized caller can still put files on disk; there is no
+   size limit, and the directory name comes straight from the URL segment.
+6. **Unvalidated comment visibility.** The comments route casts any form value to the visibility
+   type (`src/app/api/requests/[id]/comments/route.ts:14-16`). Only `"INTERNAL"` is permission-checked
+   (`request-service.ts:531`), so a value such as `"X"` stores a note that requesters cannot see
+   (`:222` shows only `REQUESTER_VISIBLE` to them) without the internal-note permission.
+7. **Unsanitized download filename.** The original upload name is placed inside
+   `Content-Disposition` quotes without escaping (`src/app/api/attachments/[id]/route.ts:48`).
+8. **Every route error is a 400.** Status, request and workflow-rule routes map all errors —
+   including "Unauthorized" and permission refusals — to 400 (e.g.
+   `src/app/api/requests/[id]/status/route.ts:25-30`); the delegation route has no `try` at all
+   (`src/app/api/admin/delegations/route.ts:6-19`).

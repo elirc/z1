@@ -62,7 +62,7 @@ What a stronger engineer notices:
 
 ## Implemented files
 
-- [`workflow-service.ts`](/c:/Users/Owner/Desktop/z1/src/lib/services/workflow-service.ts)
-- [`request-service.ts`](/c:/Users/Owner/Desktop/z1/src/lib/services/request-service.ts)
-- [`page.tsx`](/c:/Users/Owner/Desktop/z1/src/app/(app)/requests/[id]/page.tsx)
-- [`workflow-rule-editor.tsx`](/c:/Users/Owner/Desktop/z1/src/components/workflow-rule-editor.tsx)
+- [`workflow-service.ts`](../../src/lib/services/workflow-service.ts)
+- [`request-service.ts`](../../src/lib/services/request-service.ts)
+- [`page.tsx`](../../src/app/(app)/requests/[id]/page.tsx)
+- [`workflow-rule-editor.tsx`](../../src/components/workflow-rule-editor.tsx)

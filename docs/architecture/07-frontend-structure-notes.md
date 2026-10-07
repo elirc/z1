@@ -41,8 +41,8 @@ Why this is the best fit here:
 
 ## Implemented files
 
-- application shell: [`app-shell.tsx`](/c:/Users/Owner/Desktop/z1/src/components/app-shell.tsx)
-- request list and filters: [`requests/page.tsx`](/c:/Users/Owner/Desktop/z1/src/app/(app)/requests/page.tsx), [`request-table.tsx`](/c:/Users/Owner/Desktop/z1/src/components/request-table.tsx)
-- request builder: [`request-form.tsx`](/c:/Users/Owner/Desktop/z1/src/components/request-form.tsx)
-- request detail workflow actions: [`request-action-panel.tsx`](/c:/Users/Owner/Desktop/z1/src/components/request-action-panel.tsx)
-- admin config UI: [`workflow-rule-editor.tsx`](/c:/Users/Owner/Desktop/z1/src/components/workflow-rule-editor.tsx)
+- application shell: [`app-shell.tsx`](../../src/components/app-shell.tsx)
+- request list and filters: [`requests/page.tsx`](../../src/app/(app)/requests/page.tsx), [`request-table.tsx`](../../src/components/request-table.tsx)
+- request builder: [`request-form.tsx`](../../src/components/request-form.tsx)
+- request detail workflow actions: [`request-action-panel.tsx`](../../src/components/request-action-panel.tsx)
+- admin config UI: [`workflow-rule-editor.tsx`](../../src/components/workflow-rule-editor.tsx)
